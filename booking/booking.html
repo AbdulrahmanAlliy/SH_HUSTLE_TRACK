@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - OYEZ Barbershop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">OYEZ <span>Barbershop</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="booking.html" class="active">Book Now</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Book Your Appointment</h1>
+        <p>Select your service, pick a time that works, and get the freshest cut in town</p>
+    </div>
+
+    <!-- Steps Indicator -->
+    <div class="booking-container">
+        <div class="steps-indicator">
+            <div class="step active" id="step-ind-1">
+                <div class="step-number">1</div>
+                <span class="step-label">Service</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-ind-2">
+                <div class="step-number">2</div>
+                <span class="step-label">Date & Time</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-ind-3">
+                <div class="step-number">3</div>
+                <span class="step-label">Details</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-ind-4">
+                <div class="step-number">4</div>
+                <span class="step-label">Payment</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Service Selection -->
+        <div class="booking-step" id="step-1">
+            <div class="card">
+                <h2 class="card-title">Choose Your Service</h2>
+                <div class="services-grid" id="services-grid">
+                    <!-- Services populated by JS -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Select Your Barber</h2>
+                <div class="barbers-grid" id="barbers-grid">
+                    <!-- Barbers populated by JS -->
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="goToStep(2)">Continue to Date & Time</button>
+        </div>
+
+        <!-- Step 2: Date & Time Selection -->
+        <div class="booking-step" id="step-2" style="display:none;">
+            <div class="card">
+                <h2 class="card-title">Pick a Date</h2>
+                <div class="form-group">
+                    <label for="booking-date">Select Date</label>
+                    <input type="date" id="booking-date" min="" onchange="loadTimeSlots()">
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Available Time Slots</h2>
+                <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 14px;">
+                    Grey slots are already booked. Select an available time.
+                </p>
+                <div class="time-slots-grid" id="time-slots-grid">
+                    <p style="color: var(--text-muted);">Please select a date first</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <button class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+                <button class="btn btn-primary" style="flex:1;" onclick="goToStep(3)">Continue to Details</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Customer Details -->
+        <div class="booking-step" id="step-3" style="display:none;">
+            <div class="card">
+                <h2 class="card-title">Your Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number</label>
+                        <input type="tel" id="customer-phone" placeholder="e.g. 08012345678" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email Address</label>
+                    <input type="email" id="customer-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-notes">Special Requests (Optional)</label>
+                    <textarea id="customer-notes" rows="3" placeholder="Any specific style preferences or notes..."></textarea>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <button class="btn btn-secondary" onclick="goToStep(2)">Back</button>
+                <button class="btn btn-primary" style="flex:1;" onclick="goToStep(4)">Review & Pay</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Review & Payment -->
+        <div class="booking-step" id="step-4" style="display:none;">
+            <div class="card">
+                <h2 class="card-title">Booking Summary</h2>
+                <div class="booking-summary">
+                    <div class="summary-row">
+                        <span class="summary-label">Service</span>
+                        <span class="summary-value" id="summary-service">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Barber</span>
+                        <span class="summary-value" id="summary-barber">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Date</span>
+                        <span class="summary-value" id="summary-date">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Time</span>
+                        <span class="summary-value" id="summary-time">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Customer</span>
+                        <span class="summary-value" id="summary-customer">-</span>
+                    </div>
+                    <div class="summary-total">
+                        <span class="label">Total Amount</span>
+                        <span class="amount" id="summary-total">₦0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <button class="btn btn-secondary" onclick="goToStep(3)">Back</button>
+                <button class="btn btn-primary" style="flex:1;" id="pay-btn" onclick="processPayment()">
+                    💳 Pay with Paystack
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Paystack Script -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="booking.js"></script>
+</body>
+</html>

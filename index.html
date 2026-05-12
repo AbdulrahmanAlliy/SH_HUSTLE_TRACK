@@ -2,60 +2,258 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIDE HUSTLE</title>
-    <link rel="stylesheet" href="style.css">
+    <title>OYEZ Barbershop - Premium Grooming Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f0d060;
+            --text-white: #f5f5f5;
+            --text-light: #cccccc;
+            --text-muted: #888888;
+            --border-color: #3a3a3a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--secondary-dark);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .navbar .logo span { color: var(--text-white); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, rgba(26,26,26,0.95), rgba(45,45,45,0.95)),
+                        url('https://images.unsplash.com/photo-1585747860019-8cb97e801790?w=1200') center/cover;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: var(--text-light);
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .services-section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--accent-gold);
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-item {
+            background: var(--secondary-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .service-item .icon { font-size: 40px; margin-bottom: 15px; }
+        .service-item h3 { font-size: 18px; margin-bottom: 8px; color: var(--text-white); }
+        .service-item .price { color: var(--accent-gold); font-weight: 700; font-size: 20px; }
+        .service-item .duration { color: var(--text-muted); font-size: 13px; margin-top: 5px; }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--secondary-dark);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; padding: 15px 20px; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+        }
+    </style>
 </head>
 <body>
-  <h1> SIDE HUSTLE TRAINING</h1>  
-  <h2>HTML,JAVA CSS  </h2>
-<!---- <P>All souls shall taste D-e-a-t-h"
+    <nav class="navbar">
+        <a href="index.html" class="logo">OYEZ <span>Barbershop</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking/booking.html">Book Now</a></li>
+            <li><a href="booking/admin.html">Admin</a></li>
+        </ul>
+    </nav>
 
-  Are you aware 🤷🏻‍♂ of the unforeseeable, inevitable end ⚰ of your life? If "yes", then you must promptly honour 🏃🏻‍♂ the monthly clearing 🤺 and cleaning of "our Last Home", Muslim Cemetery.
-  
-  For this month, we visit the Olohungbo Cemetery, Alamala-Rounder Road, Abeokuta on Saturday 08th October *, 2022. between 6️⃣ : 3️⃣0️⃣ - 8⃣am. Kindly be there, tell 🗣 others and donate 💷, ⚔, 🌭, 🍶 generously.
-  
-  May Allah 🤲🏻 forgive the dead and the living, and reward you as you broadcast this on your contacts. JazakumuLlahu Khyran 🤝🏻!
-  
-  ☎: Admin. Sec.: 08072869583.</P>  ---->
-  
-<a href="https://lms.terrahq.co/"> view site</a> <br>
-<table>
-<tr>
-<th>Monday </th>
-<th>Tuesday </th>
-<th>Wednesday </th>
-</tr>
-<tr>
- <td>9am Lecture</td> 
- <td>12pm Lecture</td> 
- <td>Study break</td> 
-</tr>
-<tr>
-  <td> 10am Lecture</td>
-  <td> Study break</td>
-  <td> 2pm Lecture</td>
-</tr>
-</table>
-<br>
-<div>
-  <form>
-    First Name <br>
-    <input type="text" name="firstname"><br>  
-    Emai Address <br>
-    <input type="text" name="Email">
-  </form>
-</div> <br>
-<div>
- <audio controls  loop preload="auto"  >
-   <source src="Harris_J_-_Good_Life_Official_Audio__talkglitz.tv.mp3" type="audio/mp3">
- </audio> 
-</div>
-<video controls  width="50%" height="50%">
-  <source src="0adfdc01aa134d53a9529fb52e7216a9.mp4" type="video/mp4">
-</video>
+    <section class="hero">
+        <h1>OYEZ Barbershop</h1>
+        <p>Premium grooming experience. Book your appointment online and get the freshest cut in town.</p>
+        <a href="booking/booking.html" class="btn btn-primary">📅 Book Appointment</a>
+    </section>
 
+    <section class="services-section">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="icon">✂️</div>
+                <h3>Classic Haircut</h3>
+                <div class="price">₦3,000</div>
+                <div class="duration">30 minutes</div>
+            </div>
+            <div class="service-item">
+                <div class="icon">🧔</div>
+                <h3>Beard Trim</h3>
+                <div class="price">₦2,000</div>
+                <div class="duration">20 minutes</div>
+            </div>
+            <div class="service-item">
+                <div class="icon">💈</div>
+                <h3>Haircut + Beard</h3>
+                <div class="price">₦4,500</div>
+                <div class="duration">45 minutes</div>
+            </div>
+            <div class="service-item">
+                <div class="icon">💇</div>
+                <h3>Hair Styling</h3>
+                <div class="price">₦5,000</div>
+                <div class="duration">40 minutes</div>
+            </div>
+            <div class="service-item">
+                <div class="icon">🔄</div>
+                <h3>Dreadlock Retwist</h3>
+                <div class="price">₦8,000</div>
+                <div class="duration">60 minutes</div>
+            </div>
+            <div class="service-item">
+                <div class="icon">🎨</div>
+                <h3>Hair Coloring</h3>
+                <div class="price">₦10,000</div>
+                <div class="duration">90 minutes</div>
+            </div>
+        </div>
+    </section>
 
+    <section class="cta-section">
+        <h2>Ready for a Fresh Look?</h2>
+        <p>Book your slot now and skip the queue. Multiple barbers available.</p>
+        <a href="booking/booking.html" class="btn btn-primary">Book Now →</a>
+    </section>
+
+    <footer>
+        <p>© 2025 OYEZ Barbershop. All rights reserved. | Built with ❤️</p>
+    </footer>
 </body>
 </html>
