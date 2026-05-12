@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - OYEZ Barbershop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">OYEZ <span>Barbershop</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="admin.html" class="active">Admin</a></li>
+            <li>
+                <div class="notification-bell" onclick="toggleNotifications()">
+                    🔔
+                    <span class="notification-count" id="notification-count">0</span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notification-panel">
+        <div style="padding: 15px 20px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="color: var(--accent-gold); font-size: 16px;">Notifications</h3>
+        </div>
+        <div id="notifications-list">
+            <p style="padding: 20px; color: var(--text-muted); text-align: center;">No notifications</p>
+        </div>
+        <div style="padding: 10px 20px; border-top: 1px solid var(--border-color); text-align: center;">
+            <button class="btn btn-small btn-secondary" onclick="clearNotifications()">Clear All</button>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your appointments, track bookings, and stay on top of your schedule</p>
+    </div>
+
+    <div class="container">
+        <!-- Stats Cards -->
+        <div class="dashboard-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="stat-today">0</div>
+                <div class="stat-label">Today's Appointments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="stat-pending">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="stat-confirmed">0</div>
+                <div class="stat-label">Confirmed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="stat-revenue">₦0</div>
+                <div class="stat-label">Today's Revenue</div>
+            </div>
+        </div>
+
+        <!-- Filter & Search -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                <h2 class="card-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Appointments</h2>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <input type="date" id="filter-date" onchange="filterAppointments()" style="padding: 8px 12px;">
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all" onclick="setFilter('all')">All</button>
+                <button class="filter-tab" data-filter="confirmed" onclick="setFilter('confirmed')">Confirmed</button>
+                <button class="filter-tab" data-filter="pending" onclick="setFilter('pending')">Pending</button>
+                <button class="filter-tab" data-filter="completed" onclick="setFilter('completed')">Completed</button>
+                <button class="filter-tab" data-filter="cancelled" onclick="setFilter('cancelled')">Cancelled</button>
+            </div>
+
+            <!-- Appointments Table -->
+            <div style="overflow-x: auto;">
+                <table class="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Barber</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-tbody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                                No appointments yet. They'll appear here when customers book.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <h2 class="card-title">Quick Actions</h2>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-small" onclick="exportAppointments()">📥 Export to CSV</button>
+                <button class="btn btn-secondary btn-small" onclick="clearCompleted()">🗑️ Clear Completed</button>
+                <button class="btn btn-secondary btn-small" onclick="addTestData()">🧪 Add Test Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Detail Modal -->
+    <div class="modal-overlay" id="appointment-modal">
+        <div class="modal">
+            <h2 class="modal-title">Appointment Details</h2>
+            <div id="modal-content"></div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn btn-secondary btn-small" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
